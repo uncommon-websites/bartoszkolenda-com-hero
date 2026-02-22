@@ -3,150 +3,122 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BartKolenda Hero Recreation</title>
+    <title>BartKolenda - Landscape Designer</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
     <style>
-        body {
-            font-family: 'Manrope', sans-serif;
-            background-color: #012220;
-            color: #dcfce7;
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
         }
-        .font-serif-display {
-            font-family: 'Playfair Display', serif;
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
         }
-        .text-pale-green {
-            color: #dcfce7;
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.97); }
+            to { opacity: 1; transform: scale(1); }
         }
-        .bg-pale-green {
-            background-color: #dcfce7;
+
+        .animate-fade-in-up {
+            opacity: 0;
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
-        .bg-dark-green {
-            background-color: #012220;
+        .animate-fade-in {
+            opacity: 0;
+            animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
-        .bg-nav-pill {
-            background-color: #12302e;
+        .animate-scale-in {
+            opacity: 0;
+            animation: scaleIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
-        /* Custom thin font weight for the dash */
-        .font-hairline {
-            font-weight: 100;
+
+        .delay-0 { animation-delay: 0ms; }
+        .delay-100 { animation-delay: 100ms; }
+        .delay-200 { animation-delay: 200ms; }
+        .delay-300 { animation-delay: 300ms; }
+        .delay-400 { animation-delay: 400ms; }
+        .delay-500 { animation-delay: 500ms; }
+
+        .text-balance { text-wrap: balance; }
+        .text-pretty { text-wrap: pretty; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .animate-fade-in-up, .animate-fade-in, .animate-scale-in {
+                animation: none;
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        .font-display-italic {
+            font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+            font-style: italic;
+            font-weight: 400;
+            letter-spacing: 0em;
         }
     </style>
 </head>
-<body class="h-screen w-full overflow-hidden relative flex flex-col">
+<body class="bg-[#0a2520] text-[#e2eed8] font-sans antialiased min-h-screen overflow-x-hidden selection:bg-[#e2eed8] selection:text-[#0a2520]">
 
-    <!-- Background Placeholder (Simulating the video noise/texture mentioned in screenshot) -->
-    <img src="https://placehold.co/1920x1080/012220/012220" alt="Background Texture" class="absolute inset-0 w-full h-full object-cover -z-10 opacity-50 pointer-events-none">
-
-    <!-- Top Navigation -->
-    <header class="w-full px-8 py-6 border-b border-white/10 flex justify-between items-center z-20">
-        <div class="text-sm font-medium tracking-wide opacity-90">
+    <!-- Navigation -->
+    <nav class="w-full px-12 py-8 flex justify-between items-center text-[12px] animate-fade-in delay-0">
+        <div class="w-1/3 text-[#e2eed8]/70 tracking-wide">
             Landscape and Garden Designer
         </div>
-        
-        <div class="text-xl font-medium tracking-tight absolute left-1/2 transform -translate-x-1/2">
+        <div class="w-1/3 text-center text-[15px] tracking-wide">
             BartKolenda
         </div>
-        
-        <a href="#" class="text-sm font-medium flex items-center gap-1 opacity-90 hover:opacity-100 transition-opacity">
-            Instagram
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="7" y1="17" x2="17" y2="7"></line>
-                <polyline points="7 7 17 7 17 17"></polyline>
-            </svg>
-        </a>
-    </header>
-
-    <!-- Main Hero Content -->
-    <main class="flex-grow flex flex-col items-center justify-center relative z-10 -mt-10">
-        
-        <!-- Center Typography -->
-        <div class="text-center">
-            <!-- Line 1: Mixed Serif & Italic -->
-            <h1 class="text-5xl md:text-7xl lg:text-[7.5rem] leading-[0.9] text-pale-green whitespace-nowrap">
-                <span class="font-serif-display font-normal">Everyday</span>
-                <span class="font-serif-display italic font-normal ml-2 md:ml-4">Beauty</span>
-                <span class="font-hairline mx-2 md:mx-6 opacity-80">—</span>
-                <span class="font-serif-display italic font-normal">Gardens</span>
-            </h1>
-            
-            <!-- Line 2: Sans Serif -->
-            <h2 class="text-5xl md:text-7xl lg:text-[7.5rem] leading-[0.9] font-normal mt-2 md:mt-4 text-pale-green">
-                You'll Always Want to See.
-            </h2>
+        <div class="w-1/3 flex justify-end">
+            <a href="#" class="flex items-center gap-1 hover:opacity-70 transition-opacity duration-200 text-[#e2eed8]/70 tracking-wide">
+                Instagram <span class="text-[14px] leading-none mb-[2px]">&#8599;</span>
+            </a>
         </div>
+    </nav>
 
-        <!-- Floating Elements (Absolute positioning to match design layout) -->
-        
-        <!-- Left Floating Text -->
-        <div class="absolute left-[15%] top-[65%] hidden lg:block">
-            <span class="text-[10px] font-bold tracking-[0.2em] uppercase opacity-90">(Featured Work)</span>
-        </div>
+    <!-- Subtle Divider -->
+    <div class="mx-12 border-b border-[#e2eed8]/10 animate-fade-in delay-0"></div>
 
-        <!-- Right Floating Text -->
-        <div class="absolute right-[12%] top-[65%] max-w-[280px] hidden lg:block">
-            <p class="text-xl font-light leading-relaxed opacity-90">
-                Designing Functional and Aesthetic Outdoor Green Environments.
-            </p>
-        </div>
+    <!-- Hero Content -->
+    <main class="w-full mx-auto px-12 pt-24 pb-24 flex flex-col items-center">
 
-        <!-- "Video noise" placeholder elements from screenshot corners -->
-        <div class="absolute bottom-32 left-8 flex items-center gap-2 opacity-50 text-xs">
-            <img src="https://placehold.co/20x20/012220/dcfce7?text=+" alt="icon" class="w-4 h-4 rounded-sm">
-            <span>Video noise</span>
+        <!-- Headline -->
+        <h1 class="text-[4.5rem] md:text-[7.5rem] leading-[1.05] tracking-[-0.02em] text-center mb-32 animate-fade-in-up delay-100 w-full">
+            Everyday <span class="font-display-italic">Beauty</span><br>
+            — <span class="font-display-italic">Gardens</span><br>
+            You'll Always Want to See.
+        </h1>
+
+        <!-- Lower Grid Section -->
+        <div class="w-full grid grid-cols-12 gap-8 relative">
+
+            <!-- Left Image Column -->
+            <div class="col-span-4 animate-scale-in delay-300">
+                <img src="https://placehold.co/800x1000/e2e8f0/a0aec0" alt="Landscape Design Project" class="w-full h-[650px] object-cover bg-gray-200" />
+            </div>
+
+            <!-- Center Content Column -->
+            <div class="col-span-4 flex flex-col items-center pt-2 animate-fade-in-up delay-200">
+                <span class="text-[10px] font-bold tracking-[0.15em] uppercase text-[#e2eed8]">(FEATURED WORK)</span>
+                
+                <!-- Decorative Dark Pill -->
+                <div class="w-48 h-12 bg-[#10302a] rounded-full mt-64 animate-fade-in-up delay-400"></div>
+            </div>
+
+            <!-- Right Content Column -->
+            <div class="col-span-4 flex flex-col pt-2 animate-fade-in-up delay-300">
+                <p class="text-[15px] leading-relaxed text-pretty max-w-[280px] text-[#e2eed8]/80">
+                    Designing Functional and Aesthetic<br>
+                    Outdoor Green Environments
+                </p>
+                
+                <div class="mt-40 animate-scale-in delay-500">
+                    <img src="https://placehold.co/800x600/e2e8f0/a0aec0" alt="Garden Detail View" class="w-full h-[400px] object-cover bg-gray-200" />
+                </div>
+            </div>
+
         </div>
 
     </main>
-
-    <!-- Bottom Navigation & Controls -->
-    <footer class="absolute bottom-8 left-0 w-full px-8 flex justify-between items-end z-20">
-        
-        <!-- Left: Inquiry Button -->
-        <button class="bg-pale-green text-dark-green px-6 py-3 rounded-full flex items-center gap-2 text-xs font-bold tracking-wide hover:bg-white transition-colors group">
-            SEND INQUIRY
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">
-                <line x1="7" y1="17" x2="17" y2="7"></line>
-                <polyline points="7 7 17 7 17 17"></polyline>
-            </svg>
-        </button>
-
-        <!-- Center: Navigation Pills -->
-        <nav class="bg-nav-pill p-1.5 rounded-full flex gap-1 absolute left-1/2 transform -translate-x-1/2 shadow-lg">
-            <a href="#" class="bg-pale-green text-dark-green px-6 py-2.5 rounded-full text-xs font-bold tracking-wide">
-                HOME
-            </a>
-            <a href="#" class="text-pale-green px-6 py-2.5 rounded-full text-xs font-bold tracking-wide hover:bg-white/5 transition-colors">
-                SERVICES
-            </a>
-            <a href="#" class="text-pale-green px-6 py-2.5 rounded-full text-xs font-bold tracking-wide hover:bg-white/5 transition-colors">
-                WORK
-            </a>
-            <a href="#" class="text-pale-green px-6 py-2.5 rounded-full text-xs font-bold tracking-wide hover:bg-white/5 transition-colors">
-                ABOUT
-            </a>
-        </nav>
-
-        <!-- Right: Cookies & Scroll -->
-        <div class="flex items-center gap-6">
-            <!-- Cookie Banner -->
-            <div class="flex items-center gap-4 bg-transparent">
-                <span class="text-sm font-medium opacity-90 hidden md:inline">This website uses cookies</span>
-                <button class="bg-white text-dark-green px-5 py-2 rounded-full text-xs font-bold hover:bg-gray-200 transition-colors">
-                    Ok, thanks
-                </button>
-            </div>
-
-            <!-- Scroll Down Button -->
-            <button class="bg-pale-green text-dark-green w-12 h-12 rounded-full flex items-center justify-center hover:bg-white transition-colors hover:scale-105 transform duration-200">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="12" y1="5" x2="12" y2="19"></line>
-                    <polyline points="19 12 12 19 5 12"></polyline>
-                </svg>
-            </button>
-        </div>
-    </footer>
 
 </body>
 </html>
